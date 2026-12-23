@@ -8,10 +8,10 @@ This repository contains my ROS 2 exercises for controlling a LIMO robot. The Py
 | --- | --- |
 | `src/move_circle.py` | Publishes a constant forward and turning velocity, making the robot drive in a circle. |
 | `src/move_square.py` | Repeats a four-sided path by moving forward and turning for set amounts of time. |
-| `drive_robot.sh` | Runs a short circle followed by a four-sided movement sequence, then publishes a stop command. |
-| `notes for workshop 1` | Workshop notes on robot teleoperation, ROS 2 topics, RViz, and the simulator. |
-| `notes for workshop 2` | Notes and command examples for circular and straight-line movement. |
-| `frames_*.gv` and `frames_*.pdf` | Saved ROS 2 TF frame reports from the LIMO robot. |
+| `scripts/drive_robot.sh` | Runs a short circle followed by a four-sided movement sequence, then publishes a stop command. |
+| `docs/workshops/workshop-1.md` | Workshop notes on robot teleoperation, ROS 2 topics, RViz, and the simulator. |
+| `docs/workshops/workshop-2.md` | Notes and command examples for circular and straight-line movement. |
+| `docs/frames/` | Saved ROS 2 TF frame reports (`.gv` and `.pdf`) from the LIMO robot. |
 
 ## Set up the environment
 
@@ -46,7 +46,7 @@ Both Python nodes keep running and publishing velocity commands until stopped wi
 To run the combined shell-script demonstration:
 
 ```bash
-bash drive_robot.sh
+bash scripts/drive_robot.sh
 ```
 
 It publishes circular motion for eight seconds, then repeats four timed forward-and-turn steps and sends a zero-velocity command. It uses the same `/cmd_vel` topic, so do not run it at the same time as either Python example.
